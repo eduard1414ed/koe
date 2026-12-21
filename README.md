@@ -56,8 +56,8 @@ Koe is free and open source (MIT License). It needs a Mac with Apple Silicon (M1
 
 1. Download `Koe-<version>.dmg` from the [Releases page](https://github.com/eduard1414ed/koe/releases/latest).
 2. Open it and drag **Koe** onto **Applications**.
-3. Open Koe from Applications (or Spotlight). It has no Dock icon: look for the ring in the menu bar,
-   at the top right of the screen. The first time, a setup window opens (see [First run](#first-run)).
+3. Open Koe from Applications (or Spotlight). It has no Dock icon unless you turn one on (Settings → General →
+   **Show Koe in the Dock**): look for the ring in the menu bar, at the top right of the screen. The first time, a setup window opens (see [First run](#first-run)).
 4. Eject the "Koe" disk and delete the DMG.
 
 Koe updates itself after that (see [Updates](#updates)).
@@ -325,8 +325,9 @@ Settings has what you set once and rarely touch; everyday choices are in the pan
 **Settings** button or right-click the ring → **Settings…** (⌘,). Changes are saved right away.
 
 - **General**: whether Koe offers to record calls (and **Offer Again** for the apps you said no to); **Folders**:
-  where transcripts go by default (`~/Documents/Koe` until you change it); **Other**: open at login, **Check for
-  updates automatically** (see [Updates](#updates)).
+  where transcripts go by default (`~/Documents/Koe` until you change it); **Other**: **Show Koe in the Dock** (off by
+  default: then Koe is only in the menu bar; on, it's also in the Dock and in ⌘Tab, and a click on the Dock icon
+  opens Settings), open at login, **Check for updates automatically** (see [Updates](#updates)).
 - **Transcription**: the language (always detected automatically, on each track); **Vocabulary** (see above);
   **Telling voices apart** (see above); **Microphone tracks** (names and Transcribe, see above); **Speech
   models**: each model, its size and whether it's on this Mac. **Delete** removes one; a deleted model is

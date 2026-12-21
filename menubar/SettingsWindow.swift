@@ -168,6 +168,7 @@ final class SettingsModel: ObservableObject {
     @Published var suggest = Identity.suggestCallsByDefault
     @Published var ignored: [String: String] = [:]
     @Published var atLogin = false
+    @Published var inDock = false
     @Published var paused = false
     @Published var meetings: [MeetingItem] = []
     @Published var reprocessKey = ""
@@ -415,10 +416,6 @@ struct GeneralTab: View {
                 }
             } header: {
                 Text("Recording")
-            } footer: {
-                Text("Microphones, system audio, quality and names are in the panel: click the \(Identity.appName) icon in the menu bar.")
-                    .font(.caption).foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             Section {
@@ -433,13 +430,11 @@ struct GeneralTab: View {
                 }
             } header: {
                 Text("Folders")
-            } footer: {
-                Text("The default. For one recording, pick another folder in the panel under Transcription → Save to.")
-                    .font(.caption).foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             Section("Other") {
+                Toggle("Show \(Identity.appName) in the Dock", isOn: $model.inDock)
+                    .onChange(of: model.inDock) { _, on in DockIcon.shown = on }
                 Toggle("Open at login", isOn: $model.atLogin)
                     .onChange(of: model.atLogin) { _, on in
                         try? on ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
@@ -474,9 +469,9 @@ struct TranscriptionTab: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Telling voices apart")
+                    // the title on the left, the slider on the same line to the right (the form's two columns)
                     Slider(value: $model.threshold, in: VoiceTuning.range, step: 0.05) {
-                        EmptyView()
+                        Text("Telling voices apart")
                     } minimumValueLabel: {
                         Text("more people").font(.caption)
                     } maximumValueLabel: {
@@ -530,6 +525,25 @@ struct HelpTab: View {
 }
 
 /// Settings → General → Other → Check for updates automatically (release only). Sparkle keeps the choice itself.
+/// Settings → Other: an icon in the Dock and in ⌘Tab, besides the one in the menu bar. Off by default.
+@MainActor enum DockIcon {
+    static var shown: Bool {
+        get { UserDefaults.standard.bool(forKey: "showInDock") }
+        set {
+            UserDefaults.standard.set(newValue, forKey: "showInDock")
+            apply()
+        }
+    }
+
+    /// At launch and when the setting changes. Hiding the icon also hides the app, so the open window is brought back.
+    static func apply() {
+        let policy: NSApplication.ActivationPolicy = shown ? .regular : .accessory
+        guard NSApp.activationPolicy() != policy else { return }
+        NSApp.setActivationPolicy(policy)
+        if !shown { DispatchQueue.main.async { NSApp.activate(ignoringOtherApps: true) } }
+    }
+}
+
 struct UpdatesToggle: View {
     @ObservedObject var updates = Updates.shared
 

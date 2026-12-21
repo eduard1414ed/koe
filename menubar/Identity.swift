@@ -1,7 +1,7 @@
 // Who this app is and where it keeps its things: all names and paths are here, and only here.
 //
 // Everything comes from the bundle ID and the name in Info.plist, which build.sh sets. The development
-// build (com.tsarionov.koe.dev) and the release (com.tsarionov.koe) are both named "Koe" and differ only in
+// build (com.tsarionov.koe.dev, named "Koe Dev") and the release (com.tsarionov.koe, named "Koe") differ only in
 // the settings in build.sh — the code is the same. Data and logs live in folders named by bundle ID,
 // so the app never touches other folders (such as those of another Koe build).
 import Foundation

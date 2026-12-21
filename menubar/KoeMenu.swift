@@ -174,6 +174,7 @@ final class App: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         // release only: Sparkle checks for updates on its own schedule (Settings → Other)
         Updates.shared.start()
         installEditMenu()
+        DockIcon.apply()
         watchInputDevices()
         StallWatch.start()
         refreshIcon()
@@ -197,6 +198,12 @@ final class App: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     // quitting for any reason (menu, logging out): the recording is closed first,
     // transcription stops and continues on the next launch
+    /// A click on the Dock icon (Settings → Show in the Dock) with no window open opens Settings.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag { showSettings(tab: SettingsModel.Tab.general) }
+        return true
+    }
+
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         finishRecording(reason: "quit")
         queue.stop()
@@ -455,6 +462,7 @@ final class App: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         settings.suggest = watcher.enabled
         settings.ignored = watcher.ignored
         settings.atLogin = SMAppService.mainApp.status == .enabled
+        settings.inDock = DockIcon.shown
         settings.actions = SettingsActions(
             pause: { [unowned self] in self.pause() },
             resume: { [unowned self] in self.resume() },
@@ -496,6 +504,9 @@ final class App: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         let appItem = NSMenuItem()
         appItem.submenu = NSMenu()
         appItem.submenu?.addItem(withTitle: String(localized: "Close Window"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        // with the Dock icon on, this is the app's own menu in the menu bar: it needs Quit
+        appItem.submenu?.addItem(.separator())
+        appItem.submenu?.addItem(withTitle: String(localized: "Quit \(Identity.appName)"), action: #selector(quit), keyEquivalent: "q").target = self
         main.addItem(appItem)
         let editItem = NSMenuItem()
         let edit = NSMenu(title: String(localized: "Edit"))

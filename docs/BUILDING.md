@@ -10,7 +10,7 @@ Everything is built by one script, `menubar/build.sh`, in two kinds:
 | | Development build | Release |
 |---|---|---|
 | Command | `./menubar/build.sh` | `./menubar/build.sh release` |
-| App | `~/Applications/Koe.app`, built and started | `dist/Koe.app` and `dist/Koe-<version>.dmg`; nothing is installed or started |
+| App | `~/Applications/Koe Dev.app` (named "Koe Dev"), built and started | `dist/Koe.app` and `dist/Koe-<version>.dmg`; nothing is installed or started |
 | Bundle ID | `com.tsarionov.koe.dev` | `com.tsarionov.koe` |
 | Process | `KoeDev` | `Koe` |
 | Data, logs, caches | folders named `com.tsarionov.koe.dev` | folders named `com.tsarionov.koe` |
@@ -42,10 +42,10 @@ with every release; updates compare it). For a test build with another version:
 remembers permissions by the app's signature, so with the certificate your permissions survive
 rebuilds. On the first build macOS may ask for your Mac password. Click **Always Allow**.
 
-`build.sh` builds `~/Applications/Koe.app` (`swift build -c release`; the first build downloads
+`build.sh` builds `~/Applications/Koe Dev.app` (`swift build -c release`; the first build downloads
 FluidAudio and takes a couple of minutes), signs it and launches it.
 
-To remove the development build completely: quit it from the menu, then delete `~/Applications/Koe.app`,
+To remove the development build completely: quit it from the menu, then delete `~/Applications/Koe Dev.app`,
 `~/Library/Application Support/com.tsarionov.koe.dev`, `~/Library/Logs/com.tsarionov.koe.dev`,
 `~/Library/Caches/com.tsarionov.koe.dev` and the "Koe Dev Signing" certificate (Keychain Access → My
 Certificates). Your transcripts in `~/Documents/Koe Dev` stay.
@@ -170,7 +170,7 @@ needed.
 ## Testing without the menu
 
 ```bash
-"$HOME/Applications/Koe.app/Contents/MacOS/KoeDev" --record-test 20
+"$HOME/Applications/Koe Dev.app/Contents/MacOS/KoeDev" --record-test 20
 ```
 
 This records 20 seconds with the saved tracks and settings, transcribes them and quits; the result is in
@@ -190,7 +190,7 @@ apps), `--watch-calls 30` (print which app Koe would offer to record),
 `--settings-png <file> 0…3 [0…1]` (draw a Settings tab — General, Transcription, Transcripts, Help — into an image, scrolled that far), `--setup-png <folder> [download]`
 (draw every step of the setup window; `download` starts a model download first), `--intro-png <folder> [live]`
 (draw moments of the logo intro; `live` plays it in a window and prints when it ends), `--permissions` (the three
-permissions as Koe sees them: run it as the app, `open -n -W --stdout <file> "$HOME/Applications/Koe.app" --args
+permissions as Koe sees them: run it as the app, `open -n -W --stdout <file> "$HOME/Applications/Koe Dev.app" --args
 --permissions`, because from Terminal macOS reports Terminal's permissions), `--check-system-audio` (the
 two-second check from the setup window), `--models` (the models, sizes, free space), `--delete-model
 recognizer|detector|voices|vocabulary`. `KOE_FREE_SPACE_TEST=<bytes>` pretends the disk has that much free space; `KOE_LIGHT_TEST=1` draws the

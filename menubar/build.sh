@@ -20,7 +20,7 @@ MODE="${1:-dev}"
 case "$MODE" in
   dev)
     BUNDLE_ID="com.tsarionov.koe.dev"
-    APP_NAME="Koe"
+    APP_NAME="Koe Dev"
     EXEC="KoeDev"
     APP="$HOME/Applications/$APP_NAME.app"
     IDENTITY="Koe Dev Signing"   # see make_cert.sh

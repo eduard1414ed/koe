@@ -334,7 +334,7 @@ final class PanelModel: ObservableObject {
         let more = others.isEmpty ? nil : PanelMore(
             title: String(localized: "Other devices"), open: showOthers, toggle: { [unowned self] in self.showOthers.toggle() },
             items: others.map { item(MicPick(uid: $0.uid, name: $0.name), device: $0, title: $0.name, subtitle: nil) })
-        var foot: String? = locked ? nil : String(localized: "Applies to the next recording.")
+        var foot: String?
         let stereo = MicChoice.active.contains { p in
             let d = p.uid == nil ? defaultDevice : devices.first { $0.uid == p.uid }
             return d.map { InputChannels.saved(uid: $0.uid, count: $0.channels) == .stereo } ?? false
@@ -378,7 +378,7 @@ final class PanelModel: ObservableObject {
         out.append(PanelSection(id: "apps", title: String(localized: "Apps"),
                                 note: locked ? String(localized: "Locked while recording") : String(localized: "Apps making sound go first"),
                                 items: items,
-                                footnote: locked ? nil : String(localized: "Applies to the next recording. The ticked apps go on one track.")))
+                                footnote: locked ? nil : String(localized: "The ticked apps go on one track.")))
         return out
     }
 
@@ -398,7 +398,7 @@ final class PanelModel: ObservableObject {
             PanelSection(id: "next", title: String(localized: "Next recording"), items: [
                 PanelItem(id: "tracks", title: String(localized: "Tracks"), lead: .symbol("rectangle.stack"), trail: .value("\(n)")),
                 PanelItem(id: "size", title: String(localized: "Size"), lead: .symbol("internaldrive"), trail: .value(size)),
-            ], footnote: String(localized: "No noise reduction and no automatic level: only the volume you set for each track.")),
+            ]),
         ]
     }
 
@@ -459,7 +459,7 @@ final class PanelModel: ObservableObject {
                       trail: .field(Binding(get: { s.me }, set: { s.me = $0 }), SettingsModel.defaultMe)),
             PanelItem(id: "other", title: String(localized: "Others"), lead: .symbol("person.2"),
                       trail: .field(Binding(get: { s.other }, set: { s.other = $0 }), SettingsModel.defaultOther)),
-        ], footnote: String(localized: "How the microphone and the other side are labeled in transcripts.")))
+        ]))
         return out
     }
 
